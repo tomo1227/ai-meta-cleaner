@@ -25,6 +25,8 @@ final class PhotoBatch {
   private var openedFileCount = 0
   private(set) var isSaving = false
   private var loading: Task<Void, Never>?
+  /// Folders with saved photos, which the sandbox keeps open until other photos are opened.
+  private var accessedFolders: [URL] = []
 
   var selected: Photo? { photos.first { $0.id == selectedID } ?? photos.first }
 
@@ -58,6 +60,8 @@ final class PhotoBatch {
     guard !isSaving, !files.isEmpty else { return }
     loading?.cancel()
     for photo in photos { TemporaryCopy.discard(photo.url) }
+    for folder in accessedFolders { folder.stopAccessingSecurityScopedResource() }
+    accessedFolders = []
     photos = []
     selectedID = nil
     isShowingDetail = false
@@ -133,8 +137,8 @@ final class PhotoBatch {
 
   /// The saved files take the place of the photos, which shows what is left in them.
   func saveChecked(toFolder folder: URL) async -> SaveResult {
-    let isScoped = folder.startAccessingSecurityScopedResource()
-    defer { if isScoped { folder.stopAccessingSecurityScopedResource() } }
+    // The saved files are read again later, for example to show a preview.
+    if folder.startAccessingSecurityScopedResource() { accessedFolders.append(folder) }
     return await saveChecked { photo, data in
       let file = try await Self.write(data, named: photo.cleanedName, to: folder)
       await replace(photo, withFileAt: file)
