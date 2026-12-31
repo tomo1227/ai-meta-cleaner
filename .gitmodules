@@ -1,0 +1,3 @@
+[submodule "support"]
+	path = support
+	url = git@github.com:tomo1227/ai-meta-cleaner-support.git
