@@ -7,6 +7,8 @@ struct AIMetaCleanerApp: App {
       ContentView()
         #if os(macOS)
           .frame(minWidth: 480, minHeight: 480)
+        #else
+          .suggestsLatestVersion()
         #endif
     }
     #if os(macOS)

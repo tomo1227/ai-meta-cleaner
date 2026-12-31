@@ -57,6 +57,22 @@
         }
       }
     },
+    "A new version of AIMetaCleaner is available on the App Store." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new version of AIMetaCleaner is available on the App Store."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIMetaCleanerの新しいバージョンがApp Storeで公開されています。"
+          }
+        }
+      }
+    },
     "AI metadata" : {
       "localizations" : {
         "en" : {
@@ -136,6 +152,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写真を選択するか、ここにドロップしてください。"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
           }
         }
       }
@@ -540,6 +572,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "写真を保存できませんでした。"
+          }
+        }
+      }
+    },
+    "Update" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデート"
+          }
+        }
+      }
+    },
+    "Update available" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update available"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アップデートがあります"
           }
         }
       }
