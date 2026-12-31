@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+
+# Xcode
+xcuserdata/
+/DerivedData/
+.build/
+
+# Credentials
+.env
+.env.*
+
+# APM dependencies
+apm_modules/
